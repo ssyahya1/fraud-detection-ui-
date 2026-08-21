@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraud Guard AI — AI-Powered Transaction Fraud Detection</title>
+<meta name="description" content="Analyze banking transactions with a machine-learning fraud detection model in real time.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+
+<!-- Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (data/numeric) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ MOBILE TOP BAR ============ -->
+<header class="mobile-topbar">
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="mobile-brand">
+    <img src="logo.svg" alt="" class="mobile-brand-logo">
+    <span>Fraud Guard AI</span>
+  </div>
+  <div class="mobile-status-dot" id="mobileStatusDot" aria-hidden="true"></div>
+</header>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR NAVIGATION ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="logo.svg" alt="" class="sidebar-logo">
+      <div class="sidebar-brand-text">
+        <span class="sidebar-brand-name">Fraud Guard AI</span>
+        <span class="sidebar-brand-tag">Fraud Detection Engine</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Primary">
+      <button class="nav-item is-active" data-page="dashboard" type="button">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="check" type="button">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 20 6.5v5C20 16.5 16.5 20 12 21c-4.5-1-8-4.5-8-9.5v-5Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Transaction Check</span>
+      </button>
+      <button class="nav-item" data-page="analytics" type="button">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18"/><rect x="5" y="10" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="11" rx="1"/><rect x="16" y="13" width="3" height="4" rx="1"/></svg>
+        <span>Analytics</span>
+      </button>
+      <button class="nav-item" data-page="about" type="button">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5"/><circle cx="12" cy="8.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+        <span>About</span>
+      </button>
+      <button class="nav-item" data-page="status" type="button">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h4l2-7 4 14 2-7h8"/></svg>
+        <span>API Status</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-status" id="sidebarStatus">
+        <span class="status-dot" id="sidebarStatusDot"></span>
+        <span id="sidebarStatusText">Checking API…</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <div class="main-column">
+
+    <!-- Desktop header -->
+    <header class="topbar">
+      <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+      <div class="topbar-right">
+        <div class="api-pill" id="apiPill">
+          <span class="status-dot" id="topbarStatusDot"></span>
+          <span id="topbarStatusText">Checking API…</span>
+        </div>
+        <div class="profile-chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.5-4 4.2-6 7.5-6s6 2 7.5 6"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ======================================================= -->
+      <!-- PAGE: DASHBOARD                                          -->
+      <!-- ======================================================= -->
+      <section class="page is-active" id="page-dashboard" aria-labelledby="topbarTitle">
+
+        <div class="hero">
+          <div class="hero-scan" aria-hidden="true"></div>
+          <div class="hero-content">
+            <span class="eyebrow">Real-time inference · Random Forest classifier</span>
+            <h2 class="hero-title">Fraud Guard AI</h2>
+            <p class="hero-tagline">AI-Powered Transaction Fraud Detection</p>
+            <p class="hero-desc">Analyze banking transactions using a machine-learning model and identify potentially fraudulent activity in real time.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-goto="check" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 20 6.5v5C20 16.5 16.5 20 12 21c-4.5-1-8-4.5-8-9.5v-5Z"/><path d="m9 12 2 2 4-4"/></svg>
+                Analyze Transaction
+              </button>
+              <button class="btn btn-ghost" data-goto="analytics" type="button">View Analytics</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrap"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h4l2 6 4-12 2 6h4"/></svg></div>
+            <span class="stat-label">Model</span>
+            <span class="stat-value">Random Forest</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v6"/><circle cx="12" cy="14" r="7"/><path d="M9.5 14 11 15.5 14.5 12"/></svg></div>
+            <span class="stat-label">Detection Threshold</span>
+            <span class="stat-value">40%</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div>
+            <span class="stat-label">Detection Type</span>
+            <span class="stat-value">Binary Classification</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrap"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12h4l2-7 4 14 2-7h8"/></svg></div>
+            <span class="stat-label">API Status</span>
+            <span class="stat-value" id="dashboardApiStatus">Checking…</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- PAGE: TRANSACTION CHECK                                  -->
+      <!-- ======================================================= -->
+      <section class="page" id="page-check" aria-labelledby="topbarTitle">
+
+        <div class="check-layout">
+
+          <form class="panel form-panel" id="transactionForm" novalidate>
+            <div class="panel-header">
+              <h3>Transaction Information</h3>
+              <p>Fields are sent directly to the fraud detection API for inference.</p>
+            </div>
+
+            <div class="field-grid">
+
+              <div class="field">
+                <label for="f-amount">Transaction Amount</label>
+                <div class="input-affix">
+                  <span class="affix">$</span>
+                  <input type="number" id="f-amount" name="Transaction_Amount" min="0" step="0.01" placeholder="0.00" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-type">Transaction Type</label>
+                <select id="f-type" name="Transaction_Type" required>
+                  <option value="" disabled selected>Select type</option>
+                  <option value="Purchase">Purchase</option>
+                  <option value="Withdrawal">Withdrawal</option>
+                  <option value="Transfer">Transfer</option>
+                  <option value="Deposit">Deposit</option>
+                  <option value="Refund">Refund</option>
+                  <option value="Online Payment">Online Payment</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-timestamp">Timestamp</label>
+                <input type="datetime-local" id="f-timestamp" name="Timestamp" required>
+              </div>
+
+              <div class="field">
+                <label for="f-balance">Account Balance</label>
+                <div class="input-affix">
+                  <span class="affix">$</span>
+                  <input type="number" id="f-balance" name="Account_Balance" min="0" step="0.01" placeholder="0.00" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-device">Device Type</label>
+                <select id="f-device" name="Device_Type" required>
+                  <option value="" disabled selected>Select device</option>
+                  <option value="Mobile">Mobile</option>
+                  <option value="Desktop">Desktop</option>
+                  <option value="Tablet">Tablet</option>
+                  <option value="POS Terminal">POS Terminal</option>
+                  <option value="ATM">ATM</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-location">Location</label>
+                <input type="text" id="f-location" name="Location" placeholder="e.g. Karachi, PK" required>
+              </div>
+
+              <div class="field">
+                <label for="f-merchant">Merchant Category</label>
+                <select id="f-merchant" name="Merchant_Category" required>
+                  <option value="" disabled selected>Select category</option>
+                  <option value="Groceries">Groceries</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Restaurants">Restaurants</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Utilities">Utilities</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-ipflag">IP Address Flag</label>
+                <select id="f-ipflag" name="IP_Address_Flag" required>
+                  <option value="" disabled selected>Select status</option>
+                  <option value="0">Not Flagged</option>
+                  <option value="1">Flagged / Suspicious</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-prevfraud">Previous Fraudulent Activity</label>
+                <select id="f-prevfraud" name="Previous_Fraudulent_Activity" required>
+                  <option value="" disabled selected>Select status</option>
+                  <option value="0">No</option>
+                  <option value="1">Yes</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-dailycount">Daily Transaction Count</label>
+                <input type="number" id="f-dailycount" name="Daily_Transaction_Count" min="0" step="1" placeholder="e.g. 3" required>
+              </div>
+
+              <div class="field">
+                <label for="f-avgamount">Average Transaction Amount (7d)</label>
+                <div class="input-affix">
+                  <span class="affix">$</span>
+                  <input type="number" id="f-avgamount" name="Avg_Transaction_Amount_7d" min="0" step="0.01" placeholder="0.00" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-failedcount">Failed Transaction Count (7d)</label>
+                <input type="number" id="f-failedcount" name="Failed_Transaction_Count_7d" min="0" step="1" placeholder="e.g. 0" required>
+              </div>
+
+              <div class="field">
+                <label for="f-cardtype">Card Type</label>
+                <select id="f-cardtype" name="Card_Type" required>
+                  <option value="" disabled selected>Select card type</option>
+                  <option value="Visa">Visa</option>
+                  <option value="Mastercard">Mastercard</option>
+                  <option value="Amex">Amex</option>
+                  <option value="Discover">Discover</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-cardage">Card Age <span class="field-hint">(months)</span></label>
+                <input type="number" id="f-cardage" name="Card_Age" min="0" step="1" placeholder="e.g. 24" required>
+              </div>
+
+              <div class="field">
+                <label for="f-distance">Transaction Distance <span class="field-hint">(km from home)</span></label>
+                <input type="number" id="f-distance" name="Transaction_Distance" min="0" step="0.1" placeholder="e.g. 12.5" required>
+              </div>
+
+              <div class="field">
+                <label for="f-auth">Authentication Method</label>
+                <select id="f-auth" name="Authentication_Method" required>
+                  <option value="" disabled selected>Select method</option>
+                  <option value="PIN">PIN</option>
+                  <option value="Biometric">Biometric</option>
+                  <option value="OTP">OTP</option>
+                  <option value="Password">Password</option>
+                  <option value="None">None</option>
+                </select>
+              </div>
+
+              <div class="field field-toggle">
+                <label for="f-weekend">Is Weekend</label>
+                <label class="toggle">
+                  <input type="checkbox" id="f-weekend" name="Is_Weekend">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="field field-wide">
+                <div class="risk-score-header">
+                  <label for="f-risk">Risk Score</label>
+                  <span class="risk-score-value"><span id="riskScoreOut">0.50</span></span>
+                </div>
+                <input type="range" id="f-risk" name="Risk_Score" min="0" max="1" step="0.01" value="0.50" class="risk-slider">
+                <div class="risk-bar-track" aria-hidden="true">
+                  <div class="risk-bar-fill" id="riskBarFill"></div>
+                </div>
+                <p class="field-note">A model input feature reflecting pre-computed risk signals — not itself a fraud verdict.</p>
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <p class="form-error" id="formError" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-large" id="analyzeBtn">
+                <span class="btn-label">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 20 6.5v5C20 16.5 16.5 20 12 21c-4.5-1-8-4.5-8-9.5v-5Z"/><path d="m9 12 2 2 4-4"/></svg>
+                  Analyze Transaction
+                </span>
+                <span class="btn-spinner" hidden></span>
+              </button>
+            </div>
+          </form>
+
+          <!-- ===== RESULT PANEL ===== -->
+          <div class="panel result-panel" id="resultPanel">
+
+            <div class="result-empty" id="resultEmpty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 20 6.5v5C20 16.5 16.5 20 12 21c-4.5-1-8-4.5-8-9.5v-5Z"/><path d="M12 8v5"/><circle cx="12" cy="15.6" r="0.7" fill="currentColor" stroke="none"/></svg>
+              <h4>Transaction Analysis</h4>
+              <p>Fill in the transaction details and run an analysis to see the model's result here.</p>
+            </div>
+
+            <div class="result-content" id="resultContent" hidden>
+              <p class="result-eyebrow">Transaction Analysis</p>
+
+              <div class="result-gauge">
+                <svg viewBox="0 0 140 140" class="gauge-svg" aria-hidden="true">
+                  <circle cx="70" cy="70" r="58" class="gauge-track"/>
+                  <circle cx="70" cy="70" r="58" class="gauge-fill" id="gaugeFill"/>
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-value" id="gaugeValue">0%</span>
+                  <span class="gauge-label">Fraud Probability</span>
+                </div>
+              </div>
+
+              <div class="result-verdict" id="resultVerdict">
+                <span class="verdict-icon" id="verdictIcon"></span>
+                <span class="verdict-text" id="verdictText">—</span>
+              </div>
+
+              <div class="result-meta-grid">
+                <div class="result-meta">
+                  <span class="meta-label">Fraud Probability</span>
+                  <span class="meta-value" id="metaProbability">—</span>
+                </div>
+                <div class="result-meta">
+                  <span class="meta-label">Detection Threshold</span>
+                  <span class="meta-value" id="metaThreshold">40%</span>
+                </div>
+                <div class="result-meta">
+                  <span class="meta-label">Model Decision</span>
+                  <span class="meta-value" id="metaDecision">—</span>
+                </div>
+                <div class="result-meta">
+                  <span class="meta-label">Transaction Status</span>
+                  <span class="meta-value" id="metaStatus">—</span>
+                </div>
+              </div>
+
+              <p class="result-disclaimer">Model probability is compared with the configured detection threshold.</p>
+
+              <button class="btn btn-ghost btn-block" id="analyzeAnotherBtn" type="button">Analyze Another Transaction</button>
+            </div>
+
+            <div class="result-error" id="resultErrorBox" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"/></svg>
+              <p id="resultErrorText">Unable to connect to the fraud detection API. Please try again.</p>
+              <button class="btn btn-ghost" id="retryBtn" type="button">Try Again</button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ===== AMOUNT SENSITIVITY TEST ===== -->
+        <div class="panel sensitivity-panel">
+          <div class="panel-header">
+            <h3>Amount Sensitivity Test</h3>
+            <p>Runs the current transaction through the model at several transaction amounts, keeping every other field fixed, so you can see how amount alone shifts the fraud probability. Fill in the form above first.</p>
+          </div>
+
+          <div class="sensitivity-controls">
+            <div class="field">
+              <label for="sensAmounts">Test Amounts <span class="field-hint">(comma-separated, max 10)</span></label>
+              <input type="text" id="sensAmounts" value="10, 100, 500, 1000, 5000, 10000">
+            </div>
+            <button class="btn btn-primary" id="runSensitivityBtn" type="button">
+              <span class="btn-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
+                Run Sensitivity Test
+              </span>
+              <span class="btn-spinner" hidden></span>
+            </button>
+          </div>
+
+          <p class="form-error" id="sensitivityError" role="alert" hidden></p>
+
+          <div class="sensitivity-results" id="sensitivityResults" hidden>
+            <div class="sensitivity-table-wrap">
+              <table class="sensitivity-table">
+                <thead>
+                  <tr><th>Amount</th><th>Fraud Probability</th><th>Decision</th></tr>
+                </thead>
+                <tbody id="sensitivityTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- PAGE: ANALYTICS                                          -->
+      <!-- ======================================================= -->
+      <section class="page" id="page-analytics" aria-labelledby="topbarTitle">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Model &amp; Pipeline Overview</h3>
+            <p>Configuration of the deployed fraud detection model. Performance metrics are not fabricated — they display only when returned by the API.</p>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="analytics-card">
+              <span class="analytics-label">Model</span>
+              <span class="analytics-value">Random Forest</span>
+              <div class="analytics-bar"><div class="analytics-bar-fill" style="width:100%"></div></div>
+            </div>
+            <div class="analytics-card">
+              <span class="analytics-label">Classification Type</span>
+              <span class="analytics-value">Fraud / Legitimate</span>
+              <div class="analytics-bar"><div class="analytics-bar-fill" style="width:100%"></div></div>
+            </div>
+            <div class="analytics-card">
+              <span class="analytics-label">Detection Threshold</span>
+              <span class="analytics-value">40%</span>
+              <div class="analytics-bar"><div class="analytics-bar-fill" style="width:40%"></div></div>
+            </div>
+            <div class="analytics-card">
+              <span class="analytics-label">Main Risk Feature</span>
+              <span class="analytics-value">Risk Score</span>
+              <div class="analytics-bar"><div class="analytics-bar-fill" style="width:82%"></div></div>
+            </div>
+            <div class="analytics-card">
+              <span class="analytics-label">Data Processing</span>
+              <span class="analytics-value">Scaling + Encoding</span>
+              <div class="analytics-bar"><div class="analytics-bar-fill" style="width:100%"></div></div>
+            </div>
+            <div class="analytics-card">
+              <span class="analytics-label">Class Imbalance Handling</span>
+              <span class="analytics-value">SMOTE</span>
+              <div class="analytics-bar"><div class="analytics-bar-fill" style="width:100%"></div></div>
+            </div>
+          </div>
+
+          <div class="analytics-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"/></svg>
+            <p>Live performance metrics (precision, recall, F1) will appear here once exposed by the <code>/predict</code> API. None are shown until then.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- PAGE: ABOUT                                              -->
+      <!-- ======================================================= -->
+      <section class="page" id="page-about" aria-labelledby="topbarTitle">
+        <div class="panel about-panel">
+          <div class="panel-header">
+            <h3>About Fraud Guard AI</h3>
+            <p>Fraud Guard AI uses machine learning to analyze transaction characteristics and identify potentially fraudulent transactions, giving analysts a fast, consistent first read on incoming activity.</p>
+          </div>
+
+          <div class="about-section">
+            <h4>Machine Learning Pipeline</h4>
+            <ol class="pipeline-list">
+              <li><span class="pipeline-index">01</span><div><strong>Data preprocessing</strong><p>Cleaning and structuring raw transaction records.</p></div></li>
+              <li><span class="pipeline-index">02</span><div><strong>Feature transformation</strong><p>Scaling numeric fields and encoding categorical fields.</p></div></li>
+              <li><span class="pipeline-index">03</span><div><strong>Class imbalance handling</strong><p>SMOTE oversampling to balance fraud vs. legitimate classes.</p></div></li>
+              <li><span class="pipeline-index">04</span><div><strong>Model training</strong><p>Random Forest classifier trained on labeled transactions.</p></div></li>
+              <li><span class="pipeline-index">05</span><div><strong>Threshold tuning</strong><p>Fraud probability threshold calibrated for the deployment.</p></div></li>
+              <li><span class="pipeline-index">06</span><div><strong>Prediction API</strong><p>FastAPI service exposing the <code>/predict</code> endpoint.</p></div></li>
+            </ol>
+          </div>
+
+          <div class="about-section">
+            <h4>Technology Stack</h4>
+            <div class="stack-grid">
+              <div class="stack-card">
+                <span class="stack-title">Frontend</span>
+                <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              </div>
+              <div class="stack-card">
+                <span class="stack-title">Backend</span>
+                <ul><li>FastAPI</li><li>Python</li></ul>
+              </div>
+              <div class="stack-card">
+                <span class="stack-title">Machine Learning</span>
+                <ul><li>Scikit-learn</li><li>Random Forest</li><li>SMOTE</li></ul>
+              </div>
+              <div class="stack-card">
+                <span class="stack-title">Deployment</span>
+                <ul><li>FastAPI Cloud</li><li>Frontend hosted separately</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- PAGE: API STATUS                                         -->
+      <!-- ======================================================= -->
+      <section class="page" id="page-status" aria-labelledby="topbarTitle">
+        <div class="panel status-panel">
+          <div class="panel-header">
+            <h3>API Status</h3>
+            <p>Live connectivity check against the deployed FastAPI backend.</p>
+          </div>
+
+          <div class="status-display" id="statusDisplay">
+            <div class="status-orb" id="statusOrb"></div>
+            <span class="status-headline" id="statusHeadline">Checking API…</span>
+            <span class="status-sub" id="statusSub">Contacting the fraud detection service</span>
+          </div>
+
+          <div class="status-detail-grid">
+            <div class="status-detail">
+              <span class="meta-label">Endpoint</span>
+              <span class="meta-value mono" id="statusEndpoint">—</span>
+            </div>
+            <div class="status-detail">
+              <span class="meta-label">Last Checked</span>
+              <span class="meta-value" id="statusLastChecked">—</span>
+            </div>
+          </div>
+
+          <button class="btn btn-ghost" id="recheckBtn" type="button">Recheck Now</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
